@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sage: #9ABF80;
+  --color-blush: #FFD1D1;
+  --color-cream: #FFFDF6;
+  --color-terracotta: #E07A5F;
+  --color-mint: #E8F5E9;
+  --color-leaf: #4F6D7A;
+  --color-warm-gray: #7D7D7D;
+
+  --font-sans: 'Outfit', 'Quicksand', 'Noto Sans TC', sans-serif;
+  --font-display: 'Quicksand', sans-serif;
+
+  --shadow-soft: 0 4px 20px rgba(154, 191, 128, 0.15);
+  --radius-chat: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-leaf font-sans antialiased;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .soft-card {
+    @apply bg-white/80 backdrop-blur-md border border-sage/20 rounded-[2rem] shadow-soft;
+  }
+
+  .bot-bubble {
+    @apply bg-mint text-leaf rounded-[2rem] rounded-tl-none border border-sage/10;
+  }
+
+  .user-bubble {
+    @apply bg-sage text-white rounded-[2rem] rounded-tr-none shadow-soft;
+  }
+
+  .floral-gradient {
+    background: linear-gradient(135deg, #FFD1D1, #FFF3E0);
+  }
+}
+
+/* Custom Scrollbar - Botanical Style */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sage/30 rounded-full hover:bg-sage/50 transition-colors;
+}
+
+/* Gentle Keyframes */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
